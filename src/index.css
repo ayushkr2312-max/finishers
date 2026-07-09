@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FINISHERS ESPORTS — DESIGN TOKENS
+   Deep navy base, ice-blue accent, white headlines.
+   ============================================================ */
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* base surfaces (blue-black, never flat black) */
+  --color-abyss: #04070d;
+  --color-navy-950: #060b14;
+  --color-navy-900: #0a1220;
+  --color-navy-800: #101c2e;
+
+  /* brand blues */
+  --color-fin-200: #cfe9ff;
+  --color-fin-300: #9bd4ff;
+  --color-fin-400: #4db9ff;
+  --color-fin-500: #2b9cf0;
+  --color-fin-600: #157acc;
+
+  /* muted steel text */
+  --color-steel-300: #b6c6da;
+  --color-steel-400: #8ba1bd;
+  --color-steel-500: #5d7089;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-abyss);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-fin-400);
+  color: var(--color-abyss);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-fin-400);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy-950);
+}
+::-webkit-scrollbar-thumb {
+  background: #16283f;
+  border-radius: 8px;
+  border: 2px solid var(--color-navy-950);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fin-500);
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+/* Wide, heavy display face — matches the FINISHERS wordmark */
+.font-display {
+  font-family: "Archivo", "Arial Black", "Inter", sans-serif;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+}
+
+.text-glow-fin {
+  text-shadow:
+    0 0 16px rgb(77 185 255 / 0.35),
+    0 0 56px rgb(77 185 255 / 0.15);
+}
+
+/* faint blueprint grid used behind hero + section headers */
+.bg-grid-fin {
+  background-image:
+    linear-gradient(to right, rgb(155 212 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(155 212 255 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* fine diagonal hairlines — carbon-weave texture for section backgrounds */
+.bg-diag-fin {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(155 212 255 / 0.03) 0px,
+    rgb(155 212 255 / 0.03) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+/* soft light sweep across a section */
+.bg-sheen-fin {
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgb(77 185 255 / 0.045) 47%,
+    rgb(255 255 255 / 0.02) 52%,
+    transparent 75%
+  );
+}
+
+/* HUD corner brackets */
+.hud-corners {
+  position: relative;
+}
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid rgb(77 185 255 / 0.55);
+  pointer-events: none;
+  transition: border-color 0.3s ease;
+}
+.hud-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.hud-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* film-grain texture overlay (applied once in SiteLayout) */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* logo renders white on dark surfaces */
+.intro-logo {
+  filter: brightness(2) contrast(1.1);
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

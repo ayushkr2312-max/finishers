@@ -1,0 +1,42 @@
+export const teams = [
+    {
+        slug: 'valorant',
+        name: 'Valorant',
+        tag: 'VAL',
+        division: 'Valorant OCE',
+        path: '/teams/valorant',
+        blurb: 'Tactical FPS roster grinding the OCE competitive circuit.',
+    },
+    {
+        slug: 'counter-strike',
+        name: 'Counter Strike 2',
+        tag: 'CS2',
+        division: 'CS2 OCE',
+        path: '/teams/counter-strike',
+        blurb: 'Precision riflework and utility built for the server.',
+    },
+    {
+        slug: 'marvel-rivals',
+        name: 'Marvel Rivals',
+        tag: 'MR',
+        division: 'Rivals OCE',
+        path: '/teams/marvel-rivals',
+        blurb: 'A full six-stack of duelists, vanguards, and strategists.',
+    },
+    {
+        slug: 'game-changers',
+        name: 'Game Changers',
+        tag: 'GC',
+        division: 'VCT GC OCE',
+        path: '/teams/game-changers',
+        blurb: 'Representing Finishers in the Game Changers circuit.',
+    },
+    {
+        slug: 'rocket-league',
+        name: 'Rocket League',
+        tag: 'RL',
+        division: 'RL OCE',
+        path: '/teams/rocket-league',
+        blurb: 'High-octane mechanics from kickoff to overtime.',
+    },
+]

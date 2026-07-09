@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://finishers.com.au/sitemap.xml
